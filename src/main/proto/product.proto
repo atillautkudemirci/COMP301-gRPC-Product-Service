@@ -1,0 +1,56 @@
+// COMP301 student task:
+// 1. Keep the syntax as proto3.
+// 2. Choose a protobuf package and Java package.
+// 3. Enable java_multiple_files.
+// 4. Design Product, ProductRequest, ProductListRequest and ProductListResponse.
+// 5. Define ProductService with GetProduct, GetAvailableProducts and StreamProducts.
+// 6. Use a server-streaming response for StreamProducts.
+//
+// Do not copy a completed contract from another source. Derive the messages,
+// field types, field numbers and RPC signatures from the lab handout.
+
+
+
+// TODO: declare the protobuf package.
+// TODO: declare java_package, java_multiple_files and java_outer_classname options.
+
+// TODO: define the messages.
+
+// TODO: define the ProductService RPC methods.
+
+
+
+syntax = "proto3";
+
+package product;
+
+option java_package = "com.example.product";
+option java_multiple_files = true;
+option java_outer_classname = "ProductProto";
+
+message Product {
+    int32 productId = 1;
+    string name = 2;
+    string description = 3;
+    double price = 4;
+    bool available = 5;
+    string category = 6;
+    float rating = 7;
+}
+
+message ProductRequest {
+    int32 productId = 1;
+}
+
+message ProductListRequest {
+}
+
+message ProductListResponse {
+    repeated Product products = 1;
+}
+
+service ProductService {
+    rpc GetProduct(ProductRequest) returns (Product);
+    rpc GetAvailableProducts(ProductListRequest) returns (ProductListResponse);
+    rpc StreamProducts(ProductListRequest) returns (stream Product);
+}
